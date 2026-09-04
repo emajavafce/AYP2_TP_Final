@@ -1,4 +1,4 @@
-package dominio;
+package utilidades;
 
 import excepciones.formato.DniFormatoIncorrectoEx;
 import excepciones.formato.FormatoExcepciones;

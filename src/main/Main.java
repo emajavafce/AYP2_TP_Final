@@ -1,10 +1,12 @@
+package main;
+
 import dominio.Banco;
 import dominio.CajeroATM;
 import dominio.Cliente;
 
 import java.util.Scanner;
 
-public class Pruebas {
+public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

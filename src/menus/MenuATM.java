@@ -3,13 +3,13 @@ package menus;
 import dominio.Banco;
 import dominio.Cliente;
 import dominio.DispensadorDinero;
-import dominio.UtilidadesInput;
+import utilidades.UtilidadesInput;
 import excepciones.banco.BancoExcepciones;
 import excepciones.formato.FormatoExcepciones;
 
 import java.util.Scanner;
 
-public class MenuATM extends Menu{
+public class MenuATM extends Menu {
 
 
     private final DispensadorDinero dispensador;
@@ -26,6 +26,7 @@ public class MenuATM extends Menu{
             System.out.print("Ingrese su opcion: ");
             try {
                 opcion = Integer.parseInt(scanner.nextLine());
+
             } catch (NumberFormatException ex) {
                 System.out.println("[ERROR] Formato incorrecto. Ingrese un número válido...");
                 continue;
@@ -38,13 +39,12 @@ public class MenuATM extends Menu{
                     ingresarComoBanco();
                     break;
                 case 3:
-                    System.out.println("[INFO] Saliendo...");
+                    System.out.println("[INFO] Saliendo del cajero...");
                     break;
                 default:
                     System.out.println("[ERROR] Opcion incorrecta. Intente nuevamente...");
             }
         }
-        scanner.close();
     }
 
     /**
@@ -53,7 +53,7 @@ public class MenuATM extends Menu{
     private void ingresarComoCliente() throws FormatoExcepciones, BancoExcepciones {
         String dni = UtilidadesInput.pedirDni(scanner);
         Cliente cliente = banco.buscarClientePorDni(dni);
-        System.out.println("## BIENVENIDO/A " + cliente.getNombre().toUpperCase() + " ##");
+        System.out.println("## BIENVENID@ " + cliente.getNombre().toUpperCase() + " ##");
         new MenuClientes(banco, cliente, dispensador, scanner).ejecutar();
     }
 

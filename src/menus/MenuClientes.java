@@ -5,10 +5,11 @@ import cuentas.Transferencia;
 import dominio.*;
 import excepciones.banco.*;
 import excepciones.formato.*;
+import utilidades.UtilidadesInput;
 
 import java.util.Scanner;
 
-public class MenuClientes extends Menu{
+public class MenuClientes extends Menu {
 
     private final Cliente cliente;
     private final DispensadorDinero dispensador;
@@ -19,7 +20,7 @@ public class MenuClientes extends Menu{
         this.dispensador = dispensador;
     }
 
-    public void ejecutar() throws FormatoExcepciones, BancoExcepciones {
+    public void ejecutar() throws BancoExcepciones, FormatoExcepciones {
         int opcion = 0;
         String menu = "--- Menu de clientes ---\n1-Retirar efectivo\n2-Comprar dolares\n3-Depositar fondos\n4-Hacer transferencia\n5-Revisar estado de cuentas\n6-Salir";
         while (opcion != 6) {
@@ -27,9 +28,8 @@ public class MenuClientes extends Menu{
             System.out.print("Ingrese su opcion: ");
             try {
                 opcion = Integer.parseInt(scanner.nextLine());
-            } catch (NumberFormatException e) {
+            } catch (NumberFormatException ex) {
                 System.out.println("[ERROR] Opcion incorrecta. Intente nuevamente...");
-                continue;
             }
             switch (opcion) {
                 case 1:
@@ -58,6 +58,9 @@ public class MenuClientes extends Menu{
         }
     }
 
+    /**
+     * Se transfiere dinero a una cuenta por medio del alias
+     */
     private void transferir() throws FormatoExcepciones, BancoExcepciones {
         System.out.print("Ingrese el alias de la cuenta a la que va transferir: ");
         String aliasDestino = scanner.nextLine();

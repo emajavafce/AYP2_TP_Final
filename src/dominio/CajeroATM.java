@@ -20,7 +20,7 @@ public class CajeroATM {
 
     public CajeroATM(Banco banco, Scanner scanner) {
         this.dispensador = new DispensadorDinero();
-        this.scanner = new Scanner(System.in);
+        this.scanner = scanner;
         this.banco = banco;
     }
 

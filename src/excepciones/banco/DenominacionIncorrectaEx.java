@@ -3,6 +3,6 @@ package excepciones.banco;
 public class DenominacionIncorrectaEx extends BancoExcepciones {
 
     public DenominacionIncorrectaEx() {
-        super("Denominación inválida");
+        super("[ERROR] Denominación inválida.");
     }
 }

@@ -67,7 +67,9 @@ public class Banco {
      */
     public Cliente buscarClientePorDni(String dni) throws NoExisteClienteEx {
         Cliente cliente = dniCliente.get(dni);
-        if (cliente == null) throw new NoExisteClienteEx();
+        if (cliente == null) {
+            throw new NoExisteClienteEx();
+        }
         return cliente;
     }
 
@@ -145,10 +147,10 @@ public class Banco {
 
 
     public Collection<Cliente> getClientesRegistrados() throws BancoExcepciones {
-        if (dniCliente.isEmpty()) {
+        if (this.dniCliente.isEmpty()) {
             throw new NoHayClientesCargadosEx();
         }
-        return dniCliente.values();
+        return this.dniCliente.values();
     }
 
     /**

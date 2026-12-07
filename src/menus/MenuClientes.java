@@ -22,7 +22,7 @@ public class MenuClientes extends Menu {
 
     public void ejecutar() throws BancoExcepciones, FormatoExcepciones {
         int opcion = 0;
-        String menu = "--- Menu de clientes ---\n1-Retirar efectivo\n2-Comprar dolares\n3-Depositar fondos\n4-Hacer transferencia\n5-Revisar estado de cuentas\n6-Salir";
+        String menu = "--- MENU DE CLIENTES ---\n1-Retirar efectivo\n2-Comprar dolares\n3-Depositar fondos\n4-Hacer transferencia\n5-Revisar estado de cuentas\n6-Salir";
         while (opcion != 6) {
             System.out.println(menu);
             System.out.print("Ingrese su opcion: ");

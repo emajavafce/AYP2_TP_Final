@@ -7,12 +7,19 @@ import java.util.Scanner;
 
 public class UtilidadesInput {
 
+
     /**
-     * Verifica si el formato de los nombres y apellidos ingresados es correcto
+     * Verifica si el formato del nombre es correcto
      */
-    public static boolean nombreApellidoCorrectos(String nombre, String apellido) {
-        String patron = "^[A-Za-zÁÉÍÓÚáéíóúÑñ]+(\\s[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*$";
-        return nombre.matches(patron) && apellido.matches(patron);
+    public static boolean nombreCorrecto(String nombre) {
+        return nombre.matches("^[A-Za-zÁÉÍÓÚáéíóúÑñ]+(\\s[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*$");
+    }
+
+    /**
+     * Verifica si el formato del apellido es correcto
+     */
+    public static boolean apellidoCorrecto(String ap) {
+        return ap.matches("^[A-Za-zÁÉÍÓÚáéíóúÑñ]+(\\s[A-Za-zÁÉÍÓÚáéíóúÑñ]+)*$");
     }
 
     /**
@@ -40,5 +47,9 @@ public class UtilidadesInput {
             throw new DniFormatoIncorrectoEx();
         }
         return dni;
+    }
+
+    public static boolean edadCorrecta(int edad) {
+        return 15 < edad && edad < 121;
     }
 }
